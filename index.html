@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cantinone S. Paolo — Osteria Piemontese · Torino</title>
+  <meta name="description" content="Cantinone S. Paolo, osteria piemontese autentica nel cuore del Borgo San Paolo di Torino. Cucina stagionale, vino sfuso, menu sulla lavagna. Via Vigone 24, 10138 Torino.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg:     #fdf6e3;
+      --senape: #c8960c;
+      --red:    #b03a2e;
+      --brown:  #3d1c02;
+      --light:  #fffdf5;
+      --dark:   #1e0d02;
+      --footer: #120800;
+      --card:   #fef9ed;
+      --text:   #2a1500;
+      --muted:  #7a5c3a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--brown);
+      border-bottom: 2px solid var(--senape);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+    }
+    .nav-brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.2; }
+    .brand-top { display: flex; align-items: baseline; gap: .3rem; }
+    .brand-cantinone {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 1.3rem; color: var(--senape);
+    }
+    .brand-paolo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 1.3rem; color: var(--red);
+    }
+    .brand-sub {
+      font-size: .62rem;
+      color: rgba(253,246,227,.5);
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; list-style: none; gap: 1.8rem; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(253,246,227,.8);
+      font-size: .88rem; font-weight: 400;
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--senape); }
+    .nav-cta {
+      background: var(--red) !important;
+      color: #fff !important;
+      padding: .45rem 1.1rem;
+      border-radius: 6px;
+      font-weight: 500 !important;
+    }
+    .nav-cta:hover { background: #8e2d22 !important; }
+    .nav-right { display: flex; align-items: center; gap: 1.2rem; }
+    .lang-toggle { display: flex; gap: .4rem; font-size: .8rem; }
+    .lang-toggle a {
+      color: rgba(253,246,227,.45);
+      text-decoration: none; cursor: pointer;
+      font-weight: 500; transition: color .2s;
+    }
+    .lang-toggle a.active, .lang-toggle a:hover { color: var(--senape); }
+    .lang-sep { color: rgba(253,246,227,.25); }
+    .nav-hamburger {
+      display: none; flex-direction: column;
+      gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--senape); border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ── MOBILE MENU ── */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--brown);
+      border-bottom: 2px solid var(--senape);
+      z-index: 999; padding: 1.5rem 2rem;
+      flex-direction: column; gap: .8rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(253,246,227,.85);
+      text-decoration: none; font-size: 1rem;
+      padding: .4rem 0;
+      border-bottom: 1px solid rgba(200,150,12,.12);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-cta { color: var(--red) !important; font-weight: 500; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600') center/cover no-repeat;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(30,13,2,.65);
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 800px; padding: 0 1.5rem;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200,150,12,.15);
+      border: 1px solid rgba(200,150,12,.35);
+      color: var(--senape);
+      font-size: .72rem; letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .4rem 1.2rem; border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      line-height: 1.05; margin-bottom: .9rem;
+    }
+    .h1-cantinone { font-style: italic; color: var(--senape); display: block; }
+    .h1-paolo     { font-style: italic; color: var(--red);    display: block; }
+    .hero-sub {
+      font-style: italic;
+      color: rgba(253,246,227,.85);
+      font-size: 1.05rem; line-height: 1.65;
+      margin-bottom: 1.8rem;
+    }
+    .hero-icons {
+      display: flex; justify-content: center;
+      gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .hero-icon-item {
+      display: flex; align-items: center; gap: .5rem;
+      color: rgba(253,246,227,.72); font-size: .85rem;
+    }
+    .hero-icon-item i { color: var(--senape); font-size: 1rem; }
+    .hero-btns {
+      display: flex; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .btn-red {
+      background: var(--red); color: #fff;
+      padding: .8rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 500; font-size: .95rem;
+      transition: background .2s, transform .2s;
+    }
+    .btn-red:hover { background: #8e2d22; transform: translateY(-2px); }
+    .btn-outline {
+      border: 2px solid var(--senape); color: var(--senape);
+      padding: .8rem 2rem; border-radius: 8px;
+      text-decoration: none; font-weight: 500; font-size: .95rem;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-outline:hover { background: var(--senape); color: var(--brown); transform: translateY(-2px); }
+    .hero-status {
+      display: flex; align-items: center;
+      justify-content: center; gap: .6rem;
+      color: rgba(253,246,227,.55); font-size: .82rem;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red); flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:.5; transform:scale(1.35); }
+    }
+
+    /* ── PIOLA STRIP ── */
+    .piola-strip { background: var(--dark); padding: 4.5rem 2rem; }
+    .piola-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+    }
+    .piola-card {
+      border: 1px solid rgba(200,150,12,.22);
+      border-radius: 10px; padding: 2.2rem 1.5rem;
+      text-align: center;
+      transition: border-color .3s, transform .3s;
+    }
+    .piola-card:hover { border-color: var(--senape); transform: translateY(-4px); }
+    .piola-card i { font-size: 1.8rem; color: var(--senape); margin-bottom: 1rem; }
+    .piola-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: var(--senape);
+      font-size: 1.1rem; margin-bottom: .7rem;
+    }
+    .piola-card p { color: rgba(253,246,227,.6); font-size: .87rem; line-height: 1.65; }
+
+    /* ── SECTION HEADER ── */
+    .section-header { text-align: center; margin-bottom: 3rem; }
+    .section-eyebrow {
+      font-size: .72rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--senape); margin-bottom: .5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.8rem,4vw,2.8rem);
+      margin-bottom: .8rem;
+    }
+    .section-sub { font-style: italic; font-size: .95rem; }
+
+    /* ── MENU ── */
+    .menu-section { background: var(--bg); padding: 5rem 2rem; }
+    .menu-section .section-title { color: var(--brown); }
+    .menu-section .section-sub   { color: var(--muted); }
+    .menu-wrapper {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem;
+    }
+    .menu-cat { background: var(--brown); border-radius: 10px; overflow: hidden; }
+    .menu-cat.full { grid-column: 1 / -1; }
+    .menu-cat-header {
+      background: rgba(0,0,0,.22);
+      padding: .9rem 1.4rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .menu-cat-header i { color: var(--senape); font-size: .92rem; }
+    .menu-cat-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: var(--senape);
+      font-size: 1.12rem; font-weight: 700;
+    }
+    .menu-items { padding: .7rem 1.4rem 1.2rem; }
+    .menu-item {
+      display: flex; justify-content: space-between;
+      align-items: baseline; gap: .5rem;
+      padding: .48rem 0;
+      border-bottom: 1px solid rgba(253,246,227,.07);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-name {
+      color: rgba(253,246,227,.88);
+      font-size: .87rem; line-height: 1.4; flex: 1;
+    }
+    .menu-item-desc {
+      display: block;
+      color: rgba(253,246,227,.45);
+      font-size: .77rem; font-style: italic;
+    }
+    .menu-item-price {
+      color: var(--red); font-weight: 500;
+      font-size: .87rem; white-space: nowrap; flex-shrink: 0;
+    }
+    .menu-drinks-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .menu-drinks-col {
+      padding: .7rem 1.4rem 1.2rem;
+      border-right: 1px solid rgba(253,246,227,.07);
+    }
+    .menu-drinks-col:last-child { border-right: none; }
+    .menu-drinks-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(253,246,227,.5);
+      font-size: .87rem; margin-bottom: .5rem;
+      padding-bottom: .4rem;
+      border-bottom: 1px solid rgba(253,246,227,.07);
+    }
+    .menu-drinks-col .menu-item-name { font-size: .83rem; }
+    .menu-coperto {
+      max-width: 1100px; margin: 1.5rem auto 0;
+      text-align: right; color: var(--muted);
+      font-size: .85rem; font-style: italic;
+    }
+    .menu-coperto strong { color: var(--senape); font-weight: 500; font-style: normal; }
+
+    /* ── GALLERY ── */
+    .gallery-section { background: var(--dark); padding: 5rem 2rem; }
+    .gallery-section .section-title { color: var(--senape); }
+    .gallery-section .section-sub   { color: rgba(253,246,227,.5); }
+    .gallery-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;
+    }
+    .gallery-item {
+      border-radius: 8px; overflow: hidden;
+      aspect-ratio: 4/3; position: relative; cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; transition: transform .4s;
+    }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after {
+      content: ''; position: absolute; inset: 0;
+      border: 2px solid transparent; border-radius: 8px;
+      transition: border-color .3s;
+      pointer-events: none;
+    }
+    .gallery-item:hover::after { border-color: var(--senape); }
+
+    /* ── ABOUT ── */
+    .about-section { background: var(--dark); padding: 5rem 2rem; }
+    .about-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .about-img img {
+      width: 100%; border-radius: 10px;
+      border: 2px solid var(--senape);
+    }
+    .about-text .eyebrow {
+      font-size: .72rem; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--senape); margin-bottom: .5rem;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: rgba(253,246,227,.95);
+      font-size: clamp(1.6rem,3vw,2.2rem);
+      margin-bottom: .5rem; line-height: 1.2;
+    }
+    .about-tagline {
+      font-style: italic; color: var(--senape);
+      font-size: .95rem; margin-bottom: 1.3rem;
+    }
+    .about-text p {
+      color: rgba(253,246,227,.68);
+      font-size: .92rem; line-height: 1.85;
+      margin-bottom: 1.5rem;
+    }
+    .about-stats { display: flex; gap: 2.2rem; flex-wrap: wrap; }
+    .about-stat { text-align: center; }
+    .stat-val {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: var(--senape);
+      font-size: 1.4rem; font-weight: 700; display: block;
+    }
+    .stat-lbl {
+      font-size: .72rem; color: rgba(253,246,227,.45);
+      text-transform: uppercase; letter-spacing: .08em;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews-section { background: var(--light); padding: 5rem 2rem; }
+    .reviews-section .section-title { color: var(--brown); }
+    .reviews-section .section-sub   { color: var(--muted); }
+    .reviews-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+    }
+    .review-card {
+      background: var(--card); border-radius: 10px;
+      padding: 1.8rem;
+      border: 1px solid rgba(200,150,12,.15);
+      transition: border-color .3s, transform .3s;
+    }
+    .review-card:hover { border-color: var(--senape); transform: translateY(-4px); }
+    .review-stars { color: var(--senape); font-size: .88rem; margin-bottom: .8rem; }
+    .review-text {
+      color: var(--text); font-size: .88rem;
+      line-height: 1.75; font-style: italic; margin-bottom: 1rem;
+    }
+    .review-source { font-size: .77rem; color: var(--muted); font-weight: 500; }
+    .review-source span { color: var(--senape); }
+
+    /* ── CONTACT ── */
+    .contact-section { background: var(--dark); padding: 5rem 2rem; }
+    .contact-section .section-title { color: var(--senape); }
+    .contact-section .section-sub   { color: rgba(253,246,227,.55); }
+    .contact-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 1.3rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(200,150,12,.1);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-icon i { color: var(--senape); font-size: .9rem; }
+    .contact-label {
+      font-size: .7rem; text-transform: uppercase;
+      letter-spacing: .08em; color: rgba(253,246,227,.4);
+      margin-bottom: .2rem;
+    }
+    .contact-value {
+      color: rgba(253,246,227,.85); font-size: .9rem; line-height: 1.65;
+    }
+    .contact-value a {
+      color: rgba(253,246,227,.85); text-decoration: none;
+      transition: color .2s;
+    }
+    .contact-value a:hover { color: var(--senape); }
+    .hours-grid { display: grid; gap: .28rem; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: .84rem; color: rgba(253,246,227,.72);
+    }
+    .hours-row.closed { color: rgba(176,58,46,.75); }
+    .amenities { display: flex; flex-direction: column; gap: .45rem; }
+    .amenity {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .84rem; color: rgba(253,246,227,.6);
+    }
+    .amenity i { color: var(--senape); font-size: .8rem; width: 14px; }
+    .map-wrap { margin-top: 1.5rem; border-radius: 8px; overflow: hidden; }
+    .map-wrap iframe { display: block; width: 100%; height: 220px; border: none; }
+
+    /* ── FORM ── */
+    .form-wrap h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: var(--senape);
+      font-size: 1.3rem; margin-bottom: 1.5rem;
+    }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block; font-size: .75rem;
+      text-transform: uppercase; letter-spacing: .07em;
+      color: rgba(253,246,227,.45); margin-bottom: .38rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(253,246,227,.05);
+      border: 1px solid rgba(253,246,227,.14);
+      border-radius: 8px;
+      color: rgba(253,246,227,.9);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; padding: .7rem 1rem;
+      outline: none; transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--senape); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-group select option { background: var(--brown); color: #fff; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%; background: var(--red); color: #fff;
+      border: none; border-radius: 8px; padding: .85rem;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem;
+      font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      transition: background .2s, transform .2s; margin-top: .5rem;
+    }
+    .form-submit:hover { background: #8e2d22; transform: translateY(-1px); }
+    .form-success {
+      text-align: center; padding: 2.5rem 1rem;
+      color: rgba(253,246,227,.85); font-size: .95rem; line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--footer); padding: 3.5rem 2rem 2rem; }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(253,246,227,.07);
+      margin-bottom: 1.5rem;
+    }
+    .footer-logo { margin-bottom: .25rem; }
+    .footer-logo .f-cantinone {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 1.4rem; color: var(--senape);
+    }
+    .footer-logo .f-paolo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 1.4rem; color: var(--red);
+    }
+    .footer-sub {
+      font-size: .68rem; text-transform: uppercase;
+      letter-spacing: .08em; color: rgba(253,246,227,.3);
+      margin-bottom: .7rem;
+    }
+    .footer-brand p {
+      font-size: .82rem; line-height: 1.75;
+      color: rgba(253,246,227,.4);
+    }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; color: rgba(253,246,227,.65);
+      font-size: .95rem; margin-bottom: .8rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .footer-col a {
+      color: rgba(253,246,227,.4); text-decoration: none;
+      font-size: .82rem; transition: color .2s;
+    }
+    .footer-col a:hover { color: var(--senape); }
+    .footer-col p { font-size: .82rem; line-height: 1.85; color: rgba(253,246,227,.4); }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+      font-size: .76rem; color: rgba(253,246,227,.28);
+    }
+    .footer-links { display: flex; gap: 1.2rem; }
+    .footer-links a {
+      color: var(--senape); text-decoration: none;
+      font-size: .76rem; transition: opacity .2s;
+    }
+    .footer-links a:hover { opacity: .7; }
+
+    /* ── FADE IN ── */
+    .fade-in {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links    { display: none; }
+      .nav-hamburger { display: flex; }
+      .piola-grid   { grid-template-columns: 1fr; }
+      .menu-wrapper { grid-template-columns: 1fr; }
+      .menu-cat.full { grid-column: auto; }
+      .menu-drinks-grid { grid-template-columns: 1fr; }
+      .menu-drinks-col  { border-right: none; border-bottom: 1px solid rgba(253,246,227,.07); }
+      .menu-drinks-col:last-child { border-bottom: none; }
+      .gallery-grid  { grid-template-columns: 1fr 1fr; }
+      .about-grid    { grid-template-columns: 1fr; gap: 2rem; }
+      .reviews-grid  { grid-template-columns: 1fr; }
+      .contact-grid  { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-inner  { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid  { grid-template-columns: 1fr; }
+      .form-row      { grid-template-columns: 1fr; }
+      .hero-icons    { gap: 1rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav class="navbar">
+    <a href="#" class="nav-brand">
+      <div class="brand-top">
+        <span class="brand-cantinone">Cantinone</span>
+        <span class="brand-paolo">S. Paolo</span>
+      </div>
+      <span class="brand-sub">Osteria · Borgo San Paolo · Torino</span>
+    </a>
+
+    <ul class="nav-links">
+      <li>
+        <a href="#menu"><span class="lang-it">Menu</span><span class="lang-en" style="display:none">Menu</span></a>
+      </li>
+      <li>
+        <a href="#about"><span class="lang-it">Chi siamo</span><span class="lang-en" style="display:none">About</span></a>
+      </li>
+      <li>
+        <a href="#gallery"><span class="lang-it">Galleria</span><span class="lang-en" style="display:none">Gallery</span></a>
+      </li>
+      <li>
+        <a href="#contact"><span class="lang-it">Contatti</span><span class="lang-en" style="display:none">Contact</span></a>
+      </li>
+      <li>
+        <a href="#contact" class="nav-cta">
+          <span class="lang-it">Prenota</span><span class="lang-en" style="display:none">Reserve</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <a id="btn-it" class="active" onclick="setLang('it')">IT</a>
+        <span class="lang-sep">/</span>
+        <a id="btn-en" onclick="setLang('en')">EN</a>
+      </div>
+      <div class="nav-hamburger" id="hamburger" role="button" tabindex="0" aria-label="Apri menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── MOBILE MENU ── -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#menu"    onclick="closeMobile()"><span class="lang-it">Menu</span><span class="lang-en" style="display:none">Menu</span></a>
+    <a href="#about"   onclick="closeMobile()"><span class="lang-it">Chi siamo</span><span class="lang-en" style="display:none">About</span></a>
+    <a href="#gallery" onclick="closeMobile()"><span class="lang-it">Galleria</span><span class="lang-en" style="display:none">Gallery</span></a>
+    <a href="#contact" onclick="closeMobile()"><span class="lang-it">Contatti</span><span class="lang-en" style="display:none">Contact</span></a>
+    <a href="#contact" class="mobile-cta" onclick="closeMobile()">
+      <span class="lang-it">Prenota un tavolo</span><span class="lang-en" style="display:none">Reserve a table</span>
+    </a>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        Travelers' Choice &nbsp;·&nbsp; 4.5★ Google &nbsp;·&nbsp; Borgo San Paolo
+      </div>
+      <h1>
+        <span class="h1-cantinone">Cantinone</span>
+        <span class="h1-paolo">S. Paolo</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="lang-it">La piola del Borgo San Paolo —<br>cucina stagionale, vino sfuso, atmosfera autentica</span>
+        <span class="lang-en" style="display:none">The neighbourhood piola of Borgo San Paolo —<br>seasonal cuisine, house wine, authentic atmosphere</span>
+      </p>
+      <div class="hero-icons">
+        <div class="hero-icon-item">
+          <i class="fas fa-wine-bottle"></i>
+          <span><span class="lang-it">Vino sfuso</span><span class="lang-en" style="display:none">House wine</span></span>
+        </div>
+        <div class="hero-icon-item">
+          <i class="fas fa-leaf"></i>
+          <span><span class="lang-it">Stagionale</span><span class="lang-en" style="display:none">Seasonal</span></span>
+        </div>
+        <div class="hero-icon-item">
+          <i class="fas fa-chalkboard"></i>
+          <span><span class="lang-it">Menu sulla lavagna</span><span class="lang-en" style="display:none">Blackboard menu</span></span>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-red">
+          <span class="lang-it">Scopri il menù</span><span class="lang-en" style="display:none">View our menu</span>
+        </a>
+        <a href="#contact" class="btn-outline">
+          <span class="lang-it">Prenota un tavolo</span><span class="lang-en" style="display:none">Reserve a table</span>
+        </a>
+      </div>
+      <div class="hero-status">
+        <span class="pulse-dot"></span>
+        <span class="lang-it">Mer–Dom aperto &nbsp;·&nbsp; Lun–Mar chiuso</span>
+        <span class="lang-en" style="display:none">Wed–Sun open &nbsp;·&nbsp; Mon–Tue closed</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PIOLA STRIP ── -->
+  <section class="piola-strip">
+    <div class="piola-grid">
+      <div class="piola-card fade-in">
+        <i class="fas fa-chalkboard"></i>
+        <h3><span class="lang-it">Menu sulla lavagna</span><span class="lang-en" style="display:none">Blackboard menu</span></h3>
+        <p><span class="lang-it">Cambia ogni giorno con la stagione e il mercato</span><span class="lang-en" style="display:none">Changes every day with the season and the market</span></p>
+      </div>
+      <div class="piola-card fade-in">
+        <i class="fas fa-wine-bottle"></i>
+        <h3><span class="lang-it">Vino sfuso piemontese</span><span class="lang-en" style="display:none">Piedmontese house wine</span></h3>
+        <p><span class="lang-it">Ruché, Foggy e selezioni di qualità a prezzi onesti</span><span class="lang-en" style="display:none">Ruché, Foggy and quality selections at honest prices</span></p>
+      </div>
+      <div class="piola-card fade-in">
+        <i class="fas fa-users"></i>
+        <h3><span class="lang-it">Sala privata disponibile</span><span class="lang-en" style="display:none">Private room available</span></h3>
+        <p><span class="lang-it">Per gruppi e occasioni speciali — Wi-Fi e seggioloni disponibili</span><span class="lang-en" style="display:none">For groups and special occasions — Wi-Fi and high chairs available</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MENU ── -->
+  <section class="menu-section" id="menu">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Osteria · Borgo San Paolo</div>
+      <h2 class="section-title">
+        <span class="lang-it">La Nostra Cucina</span><span class="lang-en" style="display:none">Our Kitchen</span>
+      </h2>
+      <p class="section-sub">
+        <span class="lang-it">Il menu cambia con le stagioni e i mercati locali — chiedi le specialità del giorno</span>
+        <span class="lang-en" style="display:none">The menu changes with the seasons and local markets — ask for today's specials</span>
+      </p>
+    </div>
+
+    <div class="menu-wrapper">
+
+      <!-- ANTIPASTI -->
+      <div class="menu-cat fade-in">
+        <div class="menu-cat-header">
+          <i class="fas fa-leaf"></i>
+          <h3><span class="lang-it">Antipasti</span><span class="lang-en" style="display:none">Starters</span></h3>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">
+            <span class="menu-item-name">Giardiniera Piemontese</span>
+            <span class="menu-item-price">€8.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name"><span class="lang-it">Acciughe al Bagnetto Rosso o Verde</span><span class="lang-en" style="display:none">Anchovies in Red or Green Sauce</span></span>
+            <span class="menu-item-price">€9.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Panna Cotta di Peperoni<span class="menu-item-desc">crema d'acciughe, crumble grissini</span></span>
+              <span class="lang-en" style="display:none">Bell Pepper Panna Cotta<span class="menu-item-desc">anchovy cream, grissini crumble</span></span>
+            </span>
+            <span class="menu-item-price">€10.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Carne Cruda con Scaglie di Parmigiano</span>
+              <span class="lang-en" style="display:none">Raw Veal with Parmesan Shavings</span>
+            </span>
+            <span class="menu-item-price">€10.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Salame Dolce con Torta di Nocciole</span>
+              <span class="lang-en" style="display:none">Sweet Salami with Hazelnut Cake</span>
+            </span>
+            <span class="menu-item-price">€7.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tris di Carne Cruda<span class="menu-item-desc">cipolle caramellate, nocciole, scaglie di grana</span></span>
+              <span class="lang-en" style="display:none">Tris of Raw Veal<span class="menu-item-desc">caramelized onions, hazelnuts, grana shavings</span></span>
+            </span>
+            <span class="menu-item-price">€14.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Cannolo Salato di Baccalà Mantecato<span class="menu-item-desc">granella nocciole, salsa agrodolce</span></span>
+              <span class="lang-en" style="display:none">Salt Cod Cannolo<span class="menu-item-desc">hazelnut crumble, sweet-and-sour sauce</span></span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">Vitello Tonnato</span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tomino al Forno con Cipolle Caramellate</span>
+              <span class="lang-en" style="display:none">Baked Tomino with Caramelized Onions</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">Insalata Russa</span>
+            <span class="menu-item-price">€11.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tonno di Coniglio</span>
+              <span class="lang-en" style="display:none">Rabbit "Tonno"</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Carciofi Tonnati</span>
+              <span class="lang-en" style="display:none">Artichokes with Tuna Sauce</span>
+            </span>
+            <span class="menu-item-price">€11.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Carciofo al Forno con Toma d'Alpeggio<span class="menu-item-desc">uovo di quaglia, granella nocciole</span></span>
+              <span class="lang-en" style="display:none">Baked Artichoke with Alpine Toma<span class="menu-item-desc">quail egg, hazelnut crumble</span></span>
+            </span>
+            <span class="menu-item-price">€11.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Peperoni con Bagna Cauda</span>
+              <span class="lang-en" style="display:none">Peppers with Bagna Cauda</span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRIMI -->
+      <div class="menu-cat fade-in">
+        <div class="menu-cat-header">
+          <i class="fas fa-utensils"></i>
+          <h3><span class="lang-it">Primi</span><span class="lang-en" style="display:none">First Courses</span></h3>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tajarin Ragù di Salsiccia</span>
+              <span class="lang-en" style="display:none">Tajarin with Sausage Ragù</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tajarin Acciuga, Stracciatella<span class="menu-item-desc">pinoli, pane croccante, arancia</span></span>
+              <span class="lang-en" style="display:none">Tajarin, Anchovy & Stracciatella<span class="menu-item-desc">pine nuts, crispy bread, orange</span></span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Plin Sugo d'Arrosto</span>
+              <span class="lang-en" style="display:none">Plin with Roast Sauce</span>
+            </span>
+            <span class="menu-item-price">€9.00 / €12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Plin con Verza Saltata e Scaglie di Grana</span>
+              <span class="lang-en" style="display:none">Plin with Sautéed Savoy & Grana</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tagliatelle con Spadellata di Carciofi</span>
+              <span class="lang-en" style="display:none">Tagliatelle with Sautéed Artichokes</span>
+            </span>
+            <span class="menu-item-price">€13.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tagliatelle alla Carbonara con Carciofi</span>
+              <span class="lang-en" style="display:none">Carbonara Tagliatelle with Artichokes</span>
+            </span>
+            <span class="menu-item-price">€14.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tagliatelle al Pesto Piemontese</span>
+              <span class="lang-en" style="display:none">Tagliatelle with Piedmontese Pesto</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tagliatelle con Spadellata di Funghi</span>
+              <span class="lang-en" style="display:none">Tagliatelle with Sautéed Mushrooms</span>
+            </span>
+            <span class="menu-item-price">€13.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tagliatelle Carbonara con Asparagi</span>
+              <span class="lang-en" style="display:none">Carbonara Tagliatelle with Asparagus</span>
+            </span>
+            <span class="menu-item-price">€13.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Ravioli di Castelmagno<span class="menu-item-desc">prosciutto crudo di Cuneo</span></span>
+              <span class="lang-en" style="display:none">Castelmagno Ravioli<span class="menu-item-desc">Cuneo cured ham</span></span>
+            </span>
+            <span class="menu-item-price">€13.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Ravioli di Borragine, Pinoli e Castelmagno</span>
+              <span class="lang-en" style="display:none">Borage Ravioli, Pine Nuts & Castelmagno</span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Ravioli di Borragine, Burro e Salvia</span>
+              <span class="lang-en" style="display:none">Borage Ravioli, Butter & Sage</span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Risotto ai Peperoni con Polvere d'Acciuga</span>
+              <span class="lang-en" style="display:none">Bell Pepper Risotto with Anchovy Dust</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Risotto al Blù di Moncenisio e Pepe</span>
+              <span class="lang-en" style="display:none">Moncenisio Blue Cheese Risotto & Pepper</span>
+            </span>
+            <span class="menu-item-price">€12.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Tajarin Ragù di Coniglio</span>
+              <span class="lang-en" style="display:none">Tajarin with Rabbit Ragù</span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECONDI -->
+      <div class="menu-cat fade-in">
+        <div class="menu-cat-header">
+          <i class="fas fa-drumstick-bite"></i>
+          <h3><span class="lang-it">Secondi</span><span class="lang-en" style="display:none">Main Courses</span></h3>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Stracolto di Vitello al Barbera</span>
+              <span class="lang-en" style="display:none">Slow-Braised Veal in Barbera</span>
+            </span>
+            <span class="menu-item-price">€16.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Stracotto di Vitello al Vino Rosso</span>
+              <span class="lang-en" style="display:none">Veal Stracotto in Red Wine</span>
+            </span>
+            <span class="menu-item-price">€15.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Ossobuco in Umido</span>
+              <span class="lang-en" style="display:none">Braised Ossobuco</span>
+            </span>
+            <span class="menu-item-price">€15.00 / €16.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Trippa in Umido</span>
+              <span class="lang-en" style="display:none">Braised Tripe</span>
+            </span>
+            <span class="menu-item-price">€15.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Filetto di Maiale con Speck e Mele</span>
+              <span class="lang-en" style="display:none">Pork Fillet with Speck & Apples</span>
+            </span>
+            <span class="menu-item-price">€13.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Coniglio alla Ligure</span>
+              <span class="lang-en" style="display:none">Rabbit Ligurian Style</span>
+            </span>
+            <span class="menu-item-price">€15.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Coniglio Ripieno di Tonno e Rosso di Quaglia</span>
+              <span class="lang-en" style="display:none">Rabbit Stuffed with Tuna & Quail Egg</span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Funghi Fritti</span>
+              <span class="lang-en" style="display:none">Fried Mushrooms</span>
+            </span>
+            <span class="menu-item-price">€17.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Asparagi di Santena Saltati al Burro<span class="menu-item-desc">zabaione di Parmigiano</span></span>
+              <span class="lang-en" style="display:none">Santena Asparagus Sautéed in Butter<span class="menu-item-desc">Parmesan zabaione</span></span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Selezione di Formaggi</span>
+              <span class="lang-en" style="display:none">Cheese Selection</span>
+            </span>
+            <span class="menu-item-price">€15.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Baccalà Mantecato<span class="menu-item-desc">cipolla caramellata, crema peperoni</span></span>
+              <span class="lang-en" style="display:none">Creamed Salt Cod<span class="menu-item-desc">caramelized onion, pepper cream</span></span>
+            </span>
+            <span class="menu-item-price"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOLCI -->
+      <div class="menu-cat fade-in">
+        <div class="menu-cat-header">
+          <i class="fas fa-cookie-bite"></i>
+          <h3><span class="lang-it">Dolci</span><span class="lang-en" style="display:none">Desserts</span></h3>
+        </div>
+        <div class="menu-items">
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Torta della Casa</span>
+              <span class="lang-en" style="display:none">House Cake</span>
+            </span>
+            <span class="menu-item-price">€6.00</span>
+          </div>
+          <div class="menu-item">
+            <span class="menu-item-name">
+              <span class="lang-it">Zabaione Caldo con Torta di Nocciole</span>
+              <span class="lang-en" style="display:none">Warm Zabaione with Hazelnut Cake</span>
+            </span>
+            <span class="menu-item-price">€7.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DRINKS – full width, 3 columns -->
+      <div class="menu-cat full fade-in">
+        <div class="menu-cat-header">
+          <i class="fas fa-wine-glass-alt"></i>
+          <h3>
+            <span class="lang-it">Vini, Bevande &amp; Caffetteria</span>
+            <span class="lang-en" style="display:none">Wines, Drinks &amp; Coffee</span>
+          </h3>
+        </div>
+        <div class="menu-drinks-grid">
+          <div class="menu-drinks-col">
+            <h4><span class="lang-it">Vini &amp; Birre</span><span class="lang-en" style="display:none">Wines &amp; Beer</span></h4>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Vino Sfuso Piemontese (Ruché, Foggy)</span><span class="lang-en" style="display:none">Piedmontese House Wine (Ruché, Foggy)</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Spumanti / Champagne</span><span class="lang-en" style="display:none">Sparkling / Champagne</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Birra Spina Piccola / Grande</span><span class="lang-en" style="display:none">Draft Beer Small / Large</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Birra in Bottiglia / Lattina</span><span class="lang-en" style="display:none">Bottled / Canned Beer</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Birra Grolsch / Birra Estera</span><span class="lang-en" style="display:none">Grolsch / Foreign Beer</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Bibite Analcoliche / Succhi</span><span class="lang-en" style="display:none">Soft Drinks / Juices</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Acqua Minerale</span><span class="lang-en" style="display:none">Mineral Water</span></span></div>
+          </div>
+          <div class="menu-drinks-col">
+            <h4><span class="lang-it">Caffetteria</span><span class="lang-en" style="display:none">Coffee</span></h4>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Caffè Espresso / Freddo / Decaf</span><span class="lang-en" style="display:none">Espresso / Iced / Decaf</span></span></div>
+            <div class="menu-item"><span class="menu-item-name">Cappuccino / Latte / Latte Macchiato</span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Tè / Camomilla / Cioccolata</span><span class="lang-en" style="display:none">Tea / Chamomile / Hot Chocolate</span></span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Caffè Corretto</span><span class="lang-en" style="display:none">Espresso with Grappa</span></span></div>
+          </div>
+          <div class="menu-drinks-col">
+            <h4><span class="lang-it">Aperitivi &amp; Spirits</span><span class="lang-en" style="display:none">Aperitifs &amp; Spirits</span></h4>
+            <div class="menu-item"><span class="menu-item-name">Punt e Mes / Vermouth / Marsala</span></div>
+            <div class="menu-item"><span class="menu-item-name"><span class="lang-it">Cocktails Monin (analcolici e alcolici)</span><span class="lang-en" style="display:none">Monin Cocktails (alcoholic &amp; non)</span></span></div>
+            <div class="menu-item"><span class="menu-item-name">Whisky / Cognac / Grappa / Amari</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="menu-coperto fade-in">
+      <span class="lang-it"><strong>Coperto</strong> €2.00 per persona</span>
+      <span class="lang-en" style="display:none">Cover charge <strong>€2.00</strong> per person</span>
+    </p>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Borgo San Paolo · Torino</div>
+      <h2 class="section-title">
+        <span class="lang-it">La Nostra Atmosfera</span><span class="lang-en" style="display:none">Our Atmosphere</span>
+      </h2>
+      <p class="section-sub">
+        <span class="lang-it">Tavoli di legno, vino sfuso, lavagna del giorno</span>
+        <span class="lang-en" style="display:none">Wooden tables, house wine, today's blackboard</span>
+      </p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800" alt="Cantinone S. Paolo — atmosfera" loading="lazy">
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800" alt="Cucina piemontese" loading="lazy">
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=800" alt="Piatti stagionali" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT ── -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-img fade-in">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800"
+             alt="Cantinone S. Paolo — cucina">
+      </div>
+      <div class="about-text fade-in">
+        <div class="eyebrow">
+          <span class="lang-it">Dal Borgo San Paolo · Torino</span>
+          <span class="lang-en" style="display:none">From Borgo San Paolo · Turin</span>
+        </div>
+        <h2>
+          <span class="lang-it">La piola del Borgo San Paolo.</span>
+          <span class="lang-en" style="display:none">The neighbourhood piola.</span>
+        </h2>
+        <p class="about-tagline">
+          <span class="lang-it">Cucina autentica, vino sfuso, menu sulla lavagna.</span>
+          <span class="lang-en" style="display:none">Authentic cuisine, house wine, menu on the blackboard.</span>
+        </p>
+        <p>
+          <span class="lang-it">Nel cuore del Borgo San Paolo, il Cantinone è una piola torinese autentica. Tavoli di legno, bottiglie sulle pareti, menu scritto sulla lavagna ogni giorno. Una cucina che segue le stagioni e i mercati locali, con il vino sfuso più onesto di Torino. Sala privata disponibile per gruppi.</span>
+          <span class="lang-en" style="display:none">In the heart of Borgo San Paolo, Cantinone is an authentic Turin piola. Wooden tables, bottles on the walls, menu written on the blackboard every day. A kitchen that follows the seasons and local markets, with Turin's most honest house wine. Private dining room available for groups.</span>
+        </p>
+        <div class="about-stats">
+          <div class="about-stat">
+            <span class="stat-val">4.5★</span>
+            <span class="stat-lbl">Google</span>
+          </div>
+          <div class="about-stat">
+            <span class="stat-val">4.4★</span>
+            <span class="stat-lbl">TripAdvisor</span>
+          </div>
+          <div class="about-stat">
+            <span class="stat-val">
+              <span class="lang-it">Travelers'</span>
+              <span class="lang-en" style="display:none">Travelers'</span>
+            </span>
+            <span class="stat-lbl">Choice</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section class="reviews-section">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Google · TripAdvisor · Sluurpy</div>
+      <h2 class="section-title">
+        <span class="lang-it">Cosa dicono i nostri ospiti</span>
+        <span class="lang-en" style="display:none">What our guests say</span>
+      </h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="review-text">"Il tomino qualcosa di paradisiaco. Per non parlare dei Plin! Una trattoria magica, cibo spettacolare, personale educato e presente."</p>
+        <div class="review-source"><span>Google</span></div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="review-text">"Perfect environment: wooden tables, improvised chairs, menu on the blackboard. The owner is always ready to give suggestions. Excellent value for money."</p>
+        <div class="review-source"><span>Google</span></div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="review-text">"Una piola tradizionale per la location e gli ingredienti stagionali. Un ristorante chic per la presentazione dei piatti."</p>
+        <div class="review-source"><span>Sluurpy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section class="contact-section" id="contact">
+    <div class="section-header fade-in">
+      <div class="section-eyebrow">Via Vigone 24 · 10138 Torino</div>
+      <h2 class="section-title">
+        <span class="lang-it">Contatti &amp; Orari</span>
+        <span class="lang-en" style="display:none">Contact &amp; Hours</span>
+      </h2>
+      <p class="section-sub">
+        <span class="lang-it">Vieni a trovarci nel Borgo San Paolo</span>
+        <span class="lang-en" style="display:none">Come visit us in Borgo San Paolo</span>
+      </p>
+    </div>
+
+    <div class="contact-grid">
+
+      <!-- LEFT: details + map -->
+      <div class="contact-details fade-in">
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+          <div>
+            <div class="contact-label"><span class="lang-it">Indirizzo</span><span class="lang-en" style="display:none">Address</span></div>
+            <div class="contact-value">
+              Via Vigone 24, 10138 Torino<br>
+              <span style="color:rgba(253,246,227,.4);font-size:.8rem;">Borgo San Paolo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="contact-label"><span class="lang-it">Telefono</span><span class="lang-en" style="display:none">Phone</span></div>
+            <div class="contact-value">
+              <a href="tel:+390114330819">+39 011 433 0819</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value">
+              <a href="https://wa.me/393397875509" target="_blank" rel="noopener">+39 339 787 5509</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div>
+            <div class="contact-label"><span class="lang-it">Orari</span><span class="lang-en" style="display:none">Hours</span></div>
+            <div class="contact-value">
+              <div class="hours-grid">
+                <div class="hours-row closed">
+                  <span><span class="lang-it">Lun–Mar</span><span class="lang-en" style="display:none">Mon–Tue</span></span>
+                  <span><span class="lang-it">Chiuso</span><span class="lang-en" style="display:none">Closed</span></span>
+                </div>
+                <div class="hours-row">
+                  <span><span class="lang-it">Mer</span><span class="lang-en" style="display:none">Wed</span></span>
+                  <span>19:30 – 23:00</span>
+                </div>
+                <div class="hours-row">
+                  <span><span class="lang-it">Gio–Ven</span><span class="lang-en" style="display:none">Thu–Fri</span></span>
+                  <span>12:30–15:00 &amp; 19:30–23:00</span>
+                </div>
+                <div class="hours-row">
+                  <span><span class="lang-it">Sab</span><span class="lang-en" style="display:none">Sat</span></span>
+                  <span>12:30–15:00 &amp; 19:30–23:00</span>
+                </div>
+                <div class="hours-row">
+                  <span><span class="lang-it">Dom</span><span class="lang-en" style="display:none">Sun</span></span>
+                  <span>12:30 – 15:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="amenities">
+          <div class="amenity"><i class="fas fa-wifi"></i><span class="lang-it">Wi-Fi disponibile</span><span class="lang-en" style="display:none">Wi-Fi available</span></div>
+          <div class="amenity"><i class="fas fa-child"></i><span class="lang-it">Seggioloni disponibili</span><span class="lang-en" style="display:none">High chairs available</span></div>
+          <div class="amenity"><i class="fas fa-door-open"></i><span class="lang-it">Sala privata su richiesta</span><span class="lang-en" style="display:none">Private dining room on request</span></div>
+        </div>
+
+        <div class="map-wrap">
+          <iframe
+            title="Cantinone S. Paolo — mappa"
+            src="https://www.google.com/maps?q=Via+Vigone+24,+10138+Torino&output=embed"
+            width="100%" height="220"
+            style="border:0;border-radius:8px;"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <div class="form-wrap fade-in">
+        <h3>
+          <span class="lang-it">Prenota un tavolo</span>
+          <span class="lang-en" style="display:none">Reserve a table</span>
+        </h3>
+        <form id="resForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label><span class="lang-it">Nome</span><span class="lang-en" style="display:none">Name</span></label>
+              <input type="text" id="f-nome" name="nome" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="f-email" name="email" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><span class="lang-it">Data</span><span class="lang-en" style="display:none">Date</span></label>
+              <input type="date" name="data" required>
+            </div>
+            <div class="form-group">
+              <label><span class="lang-it">Ora</span><span class="lang-en" style="display:none">Time</span></label>
+              <select name="ora" required>
+                <option value=""></option>
+                <optgroup label="Pranzo / Lunch">
+                  <option>12:30</option>
+                  <option>13:00</option>
+                  <option>13:30</option>
+                  <option>14:00</option>
+                  <option>14:30</option>
+                </optgroup>
+                <optgroup label="Cena / Dinner">
+                  <option>19:30</option>
+                  <option>20:00</option>
+                  <option>20:30</option>
+                  <option>21:00</option>
+                  <option>21:30</option>
+                  <option>22:00</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><span class="lang-it">N° persone</span><span class="lang-en" style="display:none">Guests</span></label>
+            <select name="persone" required>
+              <option value=""></option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label><span class="lang-it">Note</span><span class="lang-en" style="display:none">Notes</span></label>
+            <textarea id="f-note" name="note"></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <i class="fa-regular fa-calendar-check"></i>
+            <span class="lang-it">Prenota</span><span class="lang-en" style="display:none">Reserve</span>
+            <i class="fas fa-arrow-right" style="font-size:.75rem;"></i>
+          </button>
+        </form>
+        <div id="formSuccess" class="form-success" style="display:none;">
+          <i class="fa-solid fa-circle-check" style="font-size:2.5rem;color:var(--senape);display:block;margin-bottom:.8rem;"></i>
+          <span class="lang-it"><strong>Grazie! Ti risponderemo al più presto.</strong></span>
+          <span class="lang-en" style="display:none"><strong>Thank you! We'll get back to you soon.</strong></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="f-cantinone">Cantinone</span> <span class="f-paolo">S. Paolo</span>
+        </div>
+        <div class="footer-sub">Osteria · Via Vigone 24 · Torino</div>
+        <p>
+          <span class="lang-it">Piola torinese autentica nel cuore del Borgo San Paolo. Cucina stagionale, vino sfuso, menu sulla lavagna ogni giorno.</span>
+          <span class="lang-en" style="display:none">Authentic Turin piola in the heart of Borgo San Paolo. Seasonal cuisine, house wine, menu on the blackboard every day.</span>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-it">Pagine</span><span class="lang-en" style="display:none">Pages</span></h4>
+        <ul>
+          <li><a href="#menu"><span class="lang-it">Menu</span><span class="lang-en" style="display:none">Menu</span></a></li>
+          <li><a href="#about"><span class="lang-it">Chi siamo</span><span class="lang-en" style="display:none">About</span></a></li>
+          <li><a href="#gallery"><span class="lang-it">Galleria</span><span class="lang-en" style="display:none">Gallery</span></a></li>
+          <li><a href="#contact"><span class="lang-it">Contatti</span><span class="lang-en" style="display:none">Contact</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4><span class="lang-it">Orari</span><span class="lang-en" style="display:none">Hours</span></h4>
+        <p>
+          <span class="lang-it" style="color:rgba(176,58,46,.7);">Lun–Mar: Chiuso</span><span class="lang-en" style="display:none;color:rgba(176,58,46,.7);">Mon–Tue: Closed</span><br>
+          <span class="lang-it">Mer: 19:30–23:00</span><span class="lang-en" style="display:none">Wed: 19:30–23:00</span><br>
+          <span class="lang-it">Gio–Ven: 12:30–15:00 &amp; 19:30–23:00</span><span class="lang-en" style="display:none">Thu–Fri: 12:30–15:00 &amp; 19:30–23:00</span><br>
+          <span class="lang-it">Sab: 12:30–15:00 &amp; 19:30–23:00</span><span class="lang-en" style="display:none">Sat: 12:30–15:00 &amp; 19:30–23:00</span><br>
+          <span class="lang-it">Dom: 12:30–15:00</span><span class="lang-en" style="display:none">Sun: 12:30–15:00</span>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        &copy; 2026 Cantinone S. Paolo · Borgo San Paolo, Torino.
+        <span class="lang-it">Tutti i diritti riservati.</span>
+        <span class="lang-en" style="display:none">All rights reserved.</span>
+      </p>
+      <div class="footer-links">
+        <a href="https://www.tripadvisor.it/" target="_blank" rel="noopener">
+          <i class="fas fa-star"></i> TripAdvisor
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Via+Vigone+24+Torino" target="_blank" rel="noopener">
+          <i class="fas fa-map-marker-alt"></i> Google Maps
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── LANG TOGGLE ── */
+    function setLang(lang) {
+      document.querySelectorAll('.lang-it').forEach(el => { el.style.display = lang === 'it' ? '' : 'none'; });
+      document.querySelectorAll('.lang-en').forEach(el => { el.style.display = lang === 'en' ? '' : 'none'; });
+      document.getElementById('btn-it').classList.toggle('active', lang === 'it');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.documentElement.lang = lang;
+
+      const ph = {
+        'f-nome':  { it: 'Il tuo nome',       en: 'Your name'         },
+        'f-email': { it: 'email@esempio.com',  en: 'email@example.com' },
+        'f-note':  { it: 'Allergie, occasioni speciali, richieste...', en: 'Allergies, special occasions, requests...' },
+      };
+      Object.keys(ph).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.placeholder = ph[id][lang];
+      });
+    }
+
+    setLang('it');
+
+    /* ── HAMBURGER ── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    document.addEventListener('click', e => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) closeMobile();
+    });
+
+    /* ── FORM ── */
+    document.getElementById('resForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('resForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+
+    /* ── FADE IN ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
